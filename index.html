@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="InfiniteUrban: A unified framework for controllable urban scene generation and multi-channel dataset construction." />
+  <meta name="keywords" content="InfiniteUrban, Urban Scene Generation, Procedural Generation, 3D Vision, Wave Function Collapse, Synthetic Dataset" />
+  <meta property="og:title" content="InfiniteUrban — Controllable Urban Scene Generation" />
+  <meta property="og:description" content="A unified framework for controllable urban scene generation and multi-channel dataset construction." />
+
+  <title>InfiniteUrban — Controllable Urban Scene Generation</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Animated background -->
+  <div class="bg-gradient"></div>
+  <canvas id="particles" class="bg-particles"></canvas>
+
+  <!-- Top Nav -->
+  <nav class="nav">
+    <div class="nav-inner">
+      <a href="#top" class="nav-logo">
+        <span class="logo-mark">∞</span>
+        <span class="logo-text">InfiniteUrban</span>
+      </a>
+      <div class="nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#method">Method</a>
+        <a href="#dataset">Dataset</a>
+        <a href="#bibtex">BibTeX</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header id="top" class="hero">
+    <div class="hero-inner reveal">
+      <div class="badge">
+        <span class="dot"></span>
+        <span>Procedural · Controllable · Multi-Channel</span>
+      </div>
+
+      <h1 class="title">
+        <span class="grad-text">InfiniteUrban</span>
+        <span class="subtitle-line">A Unified Framework for Controllable Urban Scene Generation<br/>and Multi-Channel Dataset Construction</span>
+      </h1>
+
+      <!-- Authors -->
+      <div class="authors">
+        <span class="author"><a href="mailto:zhangshougao@hnu.edu.cn">Shougao Zhang</a><sup class="note">*</sup><sup class="aff">1</sup></span>
+        <span class="author">Wentang Chen<sup class="note">*</sup><sup class="aff">1</sup></span>
+        <span class="author">Yulu Song<sup class="aff">2</sup></span>
+        <span class="author">Zehao Wen<sup class="aff">1</sup></span>
+        <span class="author">Ying Liu<sup class="aff">3</sup></span>
+        <span class="author"><a href="mailto:liruihui@hnu.edu.cn">Ruihui Li</a><sup class="note">†</sup><sup class="aff">1</sup></span>
+      </div>
+
+      <div class="affiliations">
+        <span><sup>1</sup>Hunan University</span>
+        <span class="sep">·</span>
+        <span><sup>2</sup>Hunan University of Technology and Business</span>
+        <span class="sep">·</span>
+        <span><sup>3</sup>Hunan Normal University</span>
+      </div>
+
+      <div class="notes">
+        <span><sup>*</sup> Equal contribution</span>
+        <span class="sep">·</span>
+        <span><sup>†</sup> Corresponding author</span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="cta-buttons">
+        <a class="btn btn-primary" href="#" target="_blank" rel="noopener">
+          <i class="fas fa-file-pdf"></i>
+          <span>Paper</span>
+        </a>
+        <a class="btn" href="https://github.com/InfiniteUrban" target="_blank" rel="noopener">
+          <i class="fab fa-github"></i>
+          <span>Code</span>
+        </a>
+        <a class="btn" href="#" target="_blank" rel="noopener" id="datasetBtn">
+          <i class="fas fa-database"></i>
+          <span>Dataset</span>
+          <span class="btn-tag">Baidu Cloud</span>
+        </a>
+        <a class="btn btn-ghost" href="#bibtex">
+          <i class="fas fa-quote-right"></i>
+          <span>BibTeX</span>
+        </a>
+      </div>
+
+      <!-- Hero Teaser Image -->
+      <div class="teaser reveal">
+        <div class="teaser-frame">
+          <img src="images/teaser.jpg" alt="InfiniteUrban Teaser" onerror="this.parentElement.classList.add('placeholder');this.style.display='none';" />
+          <div class="teaser-fallback">
+            <i class="fas fa-image"></i>
+            <p>Place <code>images/teaser.jpg</code> here</p>
+          </div>
+        </div>
+        <p class="caption">An overview of the InfiniteUrban framework: from text descriptions to multi-channel urban datasets.</p>
+      </div>
+    </div>
+  </header>
+
+  <!-- Abstract -->
+  <section id="abstract" class="section reveal">
+    <div class="section-head">
+      <h2><span class="num">01</span> Abstract</h2>
+      <div class="rule"></div>
+    </div>
+    <p class="lead">
+      High-quality urban data is essential for city-scale 3D vision, simulation, and embodied perception, yet real-world collection
+      remains expensive, time-consuming, and difficult to annotate at scale. Existing synthetic datasets improve controllability and
+      annotation efficiency, but often rely on fixed maps, limited scene diversity, or task-specific data generation pipelines.
+      In this paper, we present <strong>InfiniteUrban</strong>, a unified framework for controllable urban scene generation and
+      multi-channel dataset construction. InfiniteUrban consists of four stages:
+      <em>(1)</em> structured parameter parsing from high-level user descriptions,
+      <em>(2)</em> constraint-aware road layout synthesis based on a Wave Function Collapse-Tiling Generator (WFC-TG),
+      <em>(3)</em> hierarchical procedural urban scene construction with documented PCG modules, and
+      <em>(4)</em> automated multi-view data acquisition with synchronized multi-channel rendering.
+      The framework supports controllable generation over road topology, building profiles, environmental conditions, and
+      dynamic scene elements, while producing <strong>13 pixel-aligned channels</strong> from aerial and street-level viewpoints.
+      Based on this framework, we build <strong>Urban1K</strong>, a benchmark subset for evaluating view synthesis and urban
+      perception tasks. Experiments on Urban1K show that the generated data provides effective supervision for neural rendering,
+      depth estimation, normal prediction, and semantic segmentation, and exhibits promising transfer to real-world benchmarks.
+    </p>
+
+    <div class="stats">
+      <div class="stat">
+        <div class="stat-num" data-target="4">0</div>
+        <div class="stat-label">Pipeline Stages</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-target="13">0</div>
+        <div class="stat-label">Aligned Channels</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-target="1000" data-suffix="+">0</div>
+        <div class="stat-label">Urban1K Scenes</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num" data-target="2">0</div>
+        <div class="stat-label">View Modalities</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery" class="section reveal">
+    <div class="section-head">
+      <h2><span class="num">02</span> Gallery</h2>
+      <div class="rule"></div>
+    </div>
+    <p class="lead-sm">Selected visualizations from the InfiniteUrban framework and the Urban1K benchmark.</p>
+
+    <div class="gallery-grid">
+      <figure class="g-card g-large">
+        <img src="images/fig1.jpg" alt="Pipeline overview" onerror="this.classList.add('img-missing')"/>
+        <figcaption>Pipeline Overview</figcaption>
+      </figure>
+      <figure class="g-card">
+        <img src="images/fig2.jpg" alt="Road layout (WFC-TG)" onerror="this.classList.add('img-missing')"/>
+        <figcaption>Road Layout · WFC-TG</figcaption>
+      </figure>
+      <figure class="g-card">
+        <img src="images/fig3.jpg" alt="Procedural buildings" onerror="this.classList.add('img-missing')"/>
+        <figcaption>Procedural Buildings</figcaption>
+      </figure>
+      <figure class="g-card">
+        <img src="images/fig4.jpg" alt="Multi-channel rendering" onerror="this.classList.add('img-missing')"/>
+        <figcaption>Multi-Channel Rendering</figcaption>
+      </figure>
+      <figure class="g-card">
+        <img src="images/fig5.jpg" alt="Aerial / street views" onerror="this.classList.add('img-missing')"/>
+        <figcaption>Aerial &amp; Street Views</figcaption>
+      </figure>
+      <figure class="g-card g-large">
+        <img src="images/fig6.jpg" alt="Urban1K examples" onerror="this.classList.add('img-missing')"/>
+        <figcaption>Urban1K Examples</figcaption>
+      </figure>
+    </div>
+
+    <p class="hint"><i class="fas fa-circle-info"></i> Drop your figures into the <code>images/</code> directory as
+      <code>fig1.jpg</code> … <code>fig6.jpg</code> and <code>teaser.jpg</code> to populate this section.</p>
+  </section>
+
+  <!-- Method / Pipeline -->
+  <section id="method" class="section reveal">
+    <div class="section-head">
+      <h2><span class="num">03</span> Framework</h2>
+      <div class="rule"></div>
+    </div>
+
+    <div class="pipeline">
+      <div class="step">
+        <div class="step-icon"><i class="fas fa-keyboard"></i></div>
+        <div class="step-num">01</div>
+        <h3>Parameter Parsing</h3>
+        <p>Structured parameter parsing from high-level user descriptions.</p>
+      </div>
+      <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="step">
+        <div class="step-icon"><i class="fas fa-diagram-project"></i></div>
+        <div class="step-num">02</div>
+        <h3>WFC-TG Layout</h3>
+        <p>Constraint-aware road layout synthesis with Wave Function Collapse Tiling Generator.</p>
+      </div>
+      <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="step">
+        <div class="step-icon"><i class="fas fa-city"></i></div>
+        <div class="step-num">03</div>
+        <h3>Procedural Scenes</h3>
+        <p>Hierarchical PCG modules for buildings, vegetation, and environments.</p>
+      </div>
+      <div class="step-arrow"><i class="fas fa-arrow-right"></i></div>
+      <div class="step">
+        <div class="step-icon"><i class="fas fa-camera"></i></div>
+        <div class="step-num">04</div>
+        <h3>Multi-Channel Capture</h3>
+        <p>Automated multi-view acquisition with 13 synchronized aligned channels.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dataset -->
+  <section id="dataset" class="section reveal">
+    <div class="section-head">
+      <h2><span class="num">04</span> Urban1K Dataset</h2>
+      <div class="rule"></div>
+    </div>
+
+    <div class="dataset-card">
+      <div class="ds-left">
+        <h3>Get the Data</h3>
+        <p>The Urban1K benchmark subset is currently distributed via Baidu Cloud. Click below to access the download link.</p>
+        <div class="ds-buttons">
+          <a href="#" class="btn btn-primary" target="_blank" rel="noopener">
+            <i class="fas fa-cloud-arrow-down"></i>
+            <span>Download · Baidu Cloud</span>
+          </a>
+          <button class="btn btn-ghost" id="copyCode">
+            <i class="fas fa-key"></i>
+            <span>Extraction Code</span>
+          </button>
+        </div>
+        <p class="ds-tip"><i class="fas fa-circle-info"></i> Replace the placeholder link &amp; code in <code>index.html</code> when ready.</p>
+      </div>
+      <div class="ds-right">
+        <div class="ds-grid">
+          <div><strong>13</strong><span>RGB / Depth / Normal / Semantic / …</span></div>
+          <div><strong>2</strong><span>Aerial &amp; Street-level views</span></div>
+          <div><strong>1K+</strong><span>Diverse urban scenes</span></div>
+          <div><strong>Sync</strong><span>Pixel-aligned channels</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BibTeX -->
+  <section id="bibtex" class="section reveal">
+    <div class="section-head">
+      <h2><span class="num">05</span> Citation</h2>
+      <div class="rule"></div>
+    </div>
+
+    <div class="bib-wrap">
+      <button class="copy-btn" id="copyBib"><i class="fas fa-copy"></i> Copy</button>
+<pre id="bibText">@article{zhang2026infiniteurban,
+  title   = {InfiniteUrban: A Unified Framework for Controllable Urban Scene
+             Generation and Multi-Channel Dataset Construction},
+  author  = {Zhang, Shougao and Chen, Wentang and Song, Yulu and
+             Wen, Zehao and Liu, Ying and Li, Ruihui},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</pre>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>© 2026 InfiniteUrban · Built with care · Hunan University</p>
+    <p class="muted">Page template inspired by modern academic project pages.</p>
+  </footer>
+
+  <button id="toTop" class="to-top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
+
+  <script src="script.js"></script>
+</body>
+</html>
